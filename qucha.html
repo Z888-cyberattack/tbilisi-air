@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01 ქუჩა — რას ვსუნთქავთ?</title>
+  <meta name="description" content="თბილისის ჰაერი ქუჩაში: PM2.5, სიგარეტის შედარება და კალკულატორი">
+
+  <!-- შრიფტი: Noto Sans Georgian (400, 700, 900) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;700;900&display=swap" rel="stylesheet">
+
+  <!-- ერთი style.css და ერთი script.js ყველა გვერდისთვის -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- თუ JavaScript მუშაობს, <html>-ს ვამატებთ კლასს "js": ანიმაციები მხოლოდ ამ კლასით ირთვება -->
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">გადადი მთავარ შინაარსზე</a>
+
+  <!-- ━━ ხატულები (SVG sprite) ━━
+       ერთიანი სტილი: line icons, stroke 1.75px, მომრგვალებული ბოლოები.
+       გამოყენება: <svg class="icon"><use href="#i-check"></use></svg> -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15"/><path d="m13 5.5 6.5 6.5-6.5 6.5"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4.5v15"/><path d="m18.5 13-6.5 6.5L5.5 13"/></symbol>
+    <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M9 9l4.6 11.5 1.7-4.8 4.8-1.7Z"/><path d="M7.5 2.5 8.2 5.2"/><path d="M2.5 7.5 5.2 8.2"/><path d="M13.5 4 11.8 5.8"/><path d="M4 13.5l1.8-1.7"/></symbol>
+    <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M9.2 9.2a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.6-2.8 4"/><path d="M12 17.4h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6.5 9.5 17 4 11.5"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4.5v4h-4"/></symbol>
+    <symbol id="i-street" viewBox="0 0 24 24"><path d="M3 20.5h18"/><rect x="5" y="6.5" width="7" height="14" rx="1"/><path d="M12 10.5h6a1 1 0 0 1 1 1v9"/><path d="M8.5 3v3.5"/><path d="M8 10h1M8 13.5h1M8 17h1M15 14h1M15 17h1"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11.5h13V9"/><path d="M10 20.5v-6h4v6"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16.5V13l1.8-4.4A2 2 0 0 1 7.7 7.3h8.6a2 2 0 0 1 1.9 1.3L20 13v3.5"/><path d="M4 13h16"/><path d="M4 16.5h16"/><path d="M6.5 16.5v2"/><path d="M17.5 16.5v2"/><path d="M7.5 10.5h.01M16.5 10.5h.01"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 21v-6.5"/><path d="M12 14.5c-3.9 0-6.5-2.3-6.5-5.5S8.1 3 12 3s6.5 2.8 6.5 6-2.6 5.5-6.5 5.5Z"/><path d="M9 21h6"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z"/><path d="M6.8 12.5h2.7l1.4-2.4 2 4 1.3-1.6h3"/></symbol>
+    <symbol id="i-sensor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8"/><path d="M18.4 5.6a9 9 0 0 1 0 12.8"/></symbol>
+    <symbol id="i-pan" viewBox="0 0 24 24"><circle cx="10" cy="14" r="6.25"/><path d="M16.25 14H22"/><path d="M8 2.5c0 1.2 1.2 1.6 1.2 2.9"/><path d="M12 2.5c0 1.2 1.2 1.6 1.2 2.9"/></symbol>
+    <symbol id="i-nosmoke" viewBox="0 0 24 24"><rect x="2.5" y="13" width="13" height="4" rx="1"/><path d="M18.5 13v4"/><path d="M21.5 13v4"/><path d="M18.5 9.5c0-2 2-2 2-4.5"/><path d="M3 3l18 18"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></symbol>
+    <symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><path d="M8 18v3"/><path d="M16 18v3"/><path d="M8 14.5h.01"/><path d="M16 14.5h.01"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20.5h10"/><path d="M12 20.5V11"/><path d="M12 11C12 7.5 9.5 5.5 5 5.5c0 3.8 2.8 5.5 7 5.5Z"/><path d="M12 9.5c0-3 2.2-5 6.5-5 0 3.2-2.4 5-6.5 5Z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10"/><path d="M19.5 4.5 11 13"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+  </svg>
+
+  <!-- ━━ სქროლის პროგრესი (გვერდის ზედა კიდეზე) ━━ -->
+  <div class="progress" aria-hidden="true"><div class="progress__bar"></div></div>
+
+  <!-- ━━ ზედა ნავიგაცია ━━ -->
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="logo" href="index.html"><span class="logo__dot" aria-hidden="true"></span>რას ვსუნთქავთ?</a>
+      <nav aria-label="მთავარი ნავიგაცია">
+        <ul class="nav__links">
+          <li><a href="qucha.html" aria-current="page"><span class="nav__num">01</span>ქუჩა</a></li>
+          <li><a href="saxli.html"><span class="nav__num">02</span>სახლი</a></li>
+          <li><a href="qalaqi.html"><span class="nav__num">03</span>ქალაქი</a></li>
+          <li><a href="janmrteloba.html"><span class="nav__num">04</span>ჯანმრთელობა</a></li>
+          <li><a href="gamosavali.html"><span class="nav__num">05</span>გამოსავალი</a></li>
+          <li><a href="proeqti.html">პროექტი</a></li>
+        </ul>
+      </nav>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="მენიუს გახსნა">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ━━ მობილური მენიუ (მთელ ეკრანზე) ━━ -->
+  <nav class="menu" id="menu" aria-label="მენიუ">
+    <ul class="menu__list">
+      <li><a href="index.html"><span class="menu__num">00</span>მთავარი</a></li>
+      <li><a href="qucha.html" aria-current="page"><span class="menu__num">01</span>ქუჩა</a></li>
+      <li><a href="saxli.html"><span class="menu__num">02</span>სახლი</a></li>
+      <li><a href="qalaqi.html"><span class="menu__num">03</span>ქალაქი</a></li>
+      <li><a href="janmrteloba.html"><span class="menu__num">04</span>ჯანმრთელობა</a></li>
+      <li><a href="gamosavali.html"><span class="menu__num">05</span>გამოსავალი</a></li>
+      <li><a href="proeqti.html"><span class="menu__num">i</span>პროექტის შესახებ</a></li>
+    </ul>
+    <p class="menu__foot">ციფრული თხრობა და მულტიმედია, 2026</p>
+  </nav>
+
+  <main id="main">
+    <!-- ━━ თავის hero ━━ -->
+    <section class="phero">
+      <div class="phero__media" style="--img: url('images/qucha.jpg')" aria-hidden="true"></div>  <!-- ფოტო: images/qucha.jpg -->
+      <span class="phero__num" data-parallax="0.25" aria-hidden="true">01</span>
+      <div class="phero__fade" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="kicker rv">თავი 01</p>
+        <h1 class="rv">ქუჩა</h1>
+        <div class="phero__stat-row rv">
+          <p class="stat"><span class="count" data-target="4">4</span>×</p>
+          <p class="phero__label">WHO-ს ნორმაზე</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ━━ შესავალი ━━ -->
+    <section class="sec" id="intro">
+      <div class="wrap">
+        <div class="grid row">
+          <div class="g-1-6 rv">
+            <p class="kicker">შესავალი</p>
+            <p class="lead">თბილისში PM2.5-ის საშუალო თვიური კონცენტრაცია 20 µg/m³-ია. ეს ჯანდაცვის მსოფლიო ორგანიზაციის (WHO) რეკომენდებულ წლიურ ზღვარზე (5 µg/m³) ოთხჯერ მეტია.</p>
+          </div>
+
+          <!-- 20 vs 5: ზოლების სიგრძე პროპორციულია -->
+          <div class="g-8-12 self-end compare rv" aria-hidden="true">
+            <div class="compare__item">
+              <div class="compare__head"><span>თბილისი</span><span class="compare__num text-smog"><span class="count" data-target="20">20</span> <small>µg/m³</small></span></div>
+              <div class="bar__track"><div class="bar__fill bar__fill--smog" style="--w: 100%"></div></div>
+            </div>
+            <div class="compare__item">
+              <div class="compare__head"><span>WHO</span><span class="compare__num text-clean"><span class="count" data-target="5">5</span> <small>µg/m³</small></span></div>
+              <div class="bar__track"><div class="bar__fill" style="--w: 25%; background: var(--clean)"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid row">
+          <div class="g-1-7 rv">
+            <p class="stat"><span class="count" data-target="56">56</span><span class="slash">/</span><span class="count" data-target="143">143</span></p>
+          </div>
+          <p class="lead g-8-12 self-end rv">2025 წელს საქართველო ჰაერის დაბინძურებით 143 ქვეყანას შორის 56-ე ადგილზე იყო, ქვეყნის საშუალო PM2.5 კი WHO-ს ნორმას 3.4-ჯერ აღემატებოდა (IQAir).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ━━ რა არის PM2.5? (მუქი) ━━ -->
+    <section class="sec sec--dark" id="pm25">
+      <div class="wrap grid">
+        <div class="g-1-5 self-center rv">
+          <p class="kicker">PM2.5</p>
+          <h2>რა არის PM2.5?</h2>
+          <p>PM2.5 არის ჰაერში მოფარფატე ნაწილაკები, რომელთა დიამეტრი 2.5 მიკრომეტრზე ნაკლებია, ანუ ადამიანის თმაზე დაახლოებით 30-ჯერ წვრილი. ისინი იმდენად პატარაა, რომ ფილტვებში ღრმად აღწევს.</p>
+        </div>
+
+        <!-- ზომის შედარება: წრეების დიამეტრი პროპორციულია (70 : 2.5) -->
+        <div class="g-6-12 scale" data-stagger>
+          <div class="scale__item tip rv" tabindex="0">
+            <div class="scale__hair"></div>
+            <p class="scale__label">ადამიანის თმა (~70 მიკრომეტრი)</p>
+            <span class="tooltip">ადამიანის თმის დიამეტრი დაახლოებით 70 მიკრომეტრია.</span>
+          </div>
+          <div class="scale__item tip rv" tabindex="0">
+            <div class="scale__pm"></div>
+            <p class="scale__label scale__label--smog">PM2.5 (≤2.5 მიკრომეტრი)</p>
+            <span class="tooltip">PM2.5 თმაზე დაახლოებით 30-ჯერ წვრილია და ფილტვებში ღრმად აღწევს.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ━━ თბილისი ეწევა: sticky scrollytelling ━━
+         დესკტოპზე ჩარტი ეკრანზე რჩება (position: sticky), გვერდით ნაბიჯები სქროლდება -->
+    <section class="sec" id="smoking">
+      <div class="wrap scrolly">
+        <div class="scrolly__steps">
+          <div class="step is-active">
+            <p class="kicker">სიგარეტი</p>
+            <h2>თბილისი ეწევა, თუნდაც შენ არ ეწეოდე</h2>
+          </div>
+          <div class="step">
+            <p>Berkeley Earth-ის მეცნიერებმა გამოთვალეს, რომ 22 µg/m³ PM2.5-ის სუნთქვა დაახლოებით ერთი სიგარეტის მოწევას უტოლდება დღეში.</p>
+          </div>
+          <div class="step">
+            <p>ეს მიახლოებითი შედარებაა, მაგრამ კარგად აჩვენებს, რას ნიშნავს ეს ციფრები ჩვენი ფილტვებისთვის.</p>
+          </div>
+        </div>
+
+        <div class="scrolly__graphic">
+          <figure class="card chart-card chart-card--sticky">
+            <!-- FLOURISH ჩარტი 1 (სიგარეტი): embed უცვლელია -->
+            <div class="flourish-embed flourish-pictogram" data-src="visualisation/31214394"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/visualisation/31214394/thumbnail" width="100%" alt="pictogram visualization" /></noscript></div><div class="flourish-fallback" data-for="visualisation/31214394"><a href="https://public.flourish.studio/visualisation/31214394/visualisation.json?ref=embed-script">https://public.flourish.studio/visualisation/31214394/visualisation.json?ref=embed-script</a></div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ━━ სიგარეტის კალკულატორი (მუქი) ━━ -->
+    <section class="sec sec--dark" id="calculator">
+      <div class="wrap calc">
+        <div class="calc__controls rv">
+          <p class="kicker">კალკულატორი</p>
+          <label class="calc__question" for="yearsRange">რამდენი წელია, რაც თბილისში ცხოვრობ?</label>
+          <div class="calc__years">
+            <input class="range range--calc" type="range" id="yearsRange" min="1" max="40" step="1" value="20">
+            <output class="calc__years-out" id="yearsOut" for="yearsRange">20</output>
+          </div>
+
+          <div class="toggle" role="group" aria-label="სად?" data-mode="street">
+            <button type="button" class="toggle__btn is-active" data-mode="street" aria-pressed="true">ქუჩაში</button>
+            <button type="button" class="toggle__btn" data-mode="home" aria-pressed="false">სახლში</button>
+          </div>
+        </div>
+
+        <div class="calc__output card rv">
+          <p class="calc__result" aria-live="polite">
+            <span class="calc__big">≈ <strong id="cigsOut">6,640</strong></span>
+            <span class="calc__unit">სიგარეტი, ანუ <strong id="packsOut">332</strong> კოლოფი</span>
+          </p>
+          <p class="calc__scale" id="packScale">1 აიქონი = 10 კოლოფი</p>
+          <div class="packs" id="packIcons" aria-hidden="true"></div>
+          <p class="note">ეს მიახლოებითი, საილუსტრაციო გამოთვლაა.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ━━ შემდეგი თავი (hover-ზე ფონი ივსება მარცხნიდან მარჯვნივ) ━━ -->
+  <a class="next" href="saxli.html">
+    <div class="wrap">
+      <span class="next__label">შემდეგი თავი</span>
+      <span class="next__row">
+        <span class="next__title"><span class="next__num">02</span> სახლი</span>
+        <span class="next__arrow" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span>
+      </span>
+    </div>
+  </a>
+
+  <!-- ━━ FOOTER ━━ -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="grid footer__grid">
+        <div class="g-1-5">
+          <a class="logo" href="index.html"><span class="logo__dot" aria-hidden="true"></span>რას ვსუნთქავთ?</a>
+          <p class="footer__authors">ავტორები: ზუკა კალანდაძე და ელენე თურქაძე</p>
+          <p>ციფრული თხრობა და მულტიმედია, 2026</p>
+        </div>
+        <div class="g-6-12 footer__cols grid">
+          <div class="g-1-5">
+            <p class="footer__heading">თავები</p>
+            <ul class="footer__list">
+            <li><a href="qucha.html">01 ქუჩა</a></li>
+            <li><a href="saxli.html">02 სახლი</a></li>
+            <li><a href="qalaqi.html">03 ქალაქი</a></li>
+            <li><a href="janmrteloba.html">04 ჯანმრთელობა</a></li>
+            <li><a href="gamosavali.html">05 გამოსავალი</a></li>
+            </ul>
+          </div>
+          <div class="g-6-12">
+            <p class="footer__heading">წყაროები</p>
+            <ul class="footer__list">
+              <li>მსოფლიო ბანკი (2024)</li>
+              <li>Berkeley Earth (2015)</li>
+              <li>IQAir (2025)</li>
+              <li>Heinrich Böll Stiftung (2025)</li>
+              <li>საქსტატი, 2025</li>
+            </ul>
+            <a class="footer__more" href="proeqti.html">ყველა წყარო და პროექტის შესახებ <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>რას ვსუნთქავთ? ციფრული ამბავი თბილისის ჰაერზე</p>
+        <p>2026</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

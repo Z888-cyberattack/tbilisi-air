@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>რას ვსუნთქავთ? — თბილისის ჰაერი</title>
+  <meta name="description" content="ციფრული ამბავი თბილისის ჰაერზე, ქუჩაში და სახლში">
+
+  <!-- შრიფტი: Noto Sans Georgian (400, 700, 900) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;700;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- თუ JavaScript მუშაობს, <html>-ს ვამატებთ კლასს "js".
+       ანიმაციები მხოლოდ ამ კლასით ირთვება. JS-ის გარეშე ყველაფერი უბრალოდ ჩანს. -->
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- ━━ ხატულები (SVG sprite) ━━
+       ერთიანი სტილი: line icons, stroke 1.75px, მომრგვალებული ბოლოები.
+       გამოყენება: <svg class="icon"><use href="#i-check"></use></svg> -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M9 9l4.6 11.5 1.7-4.8 4.8-1.7Z"/><path d="M7.5 2.5 8.2 5.2"/><path d="M2.5 7.5 5.2 8.2"/><path d="M13.5 4 11.8 5.8"/><path d="M4 13.5l1.8-1.7"/></symbol>
+    <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path d="M9.2 9.2a2.9 2.9 0 0 1 5.6 1c0 1.9-2.8 2.6-2.8 4"/><path d="M12 17.4h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6.5 9.5 17 4 11.5"/></symbol>
+    <symbol id="i-pan" viewBox="0 0 24 24"><circle cx="10" cy="14" r="6.25"/><path d="M16.25 14H22"/><path d="M8 2.5c0 1.2 1.2 1.6 1.2 2.9"/><path d="M12 2.5c0 1.2 1.2 1.6 1.2 2.9"/></symbol>
+    <symbol id="i-nosmoke" viewBox="0 0 24 24"><rect x="2.5" y="13" width="13" height="4" rx="1"/><path d="M18.5 13v4"/><path d="M21.5 13v4"/><path d="M18.5 9.5c0-2 2-2 2-4.5"/><path d="M3 3l18 18"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></symbol>
+    <symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16"/><path d="M8 18v3"/><path d="M16 18v3"/><path d="M8 14.5h.01"/><path d="M16 14.5h.01"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20.5h10"/><path d="M12 20.5V11"/><path d="M12 11C12 7.5 9.5 5.5 5 5.5c0 3.8 2.8 5.5 7 5.5Z"/><path d="M12 9.5c0-3 2.2-5 6.5-5 0 3.2-2.4 5-6.5 5Z"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4.5v15"/><path d="m18.5 13-6.5 6.5L5.5 13"/></symbol>
+  </svg>
+
+  <!-- ━━ A) ზედა header: ჩნდება მცირე სქროლის შემდეგ, პროგრესის ზოლით ━━ -->
+  <header class="topbar" id="topbar">
+    <div class="topbar__inner">
+      <a class="topbar__title" href="#hero">რას ვსუნთქავთ?</a>
+      <span class="topbar__section" id="topbarSection" aria-hidden="true"></span>
+    </div>
+    <div class="topbar__progress" aria-hidden="true"><div class="topbar__bar" id="progressBar"></div></div>
+  </header>
+
+  <!-- ━━ B) ვერტიკალური ნავიგაცია წერტილებით ━━ -->
+  <nav class="dots" aria-label="სექციები">
+    <a href="#hero"><span class="dots__label">დასაწყისი</span></a>
+    <a href="#intro"><span class="dots__label">შესავალი</span></a>
+    <a href="#pm25"><span class="dots__label">რა არის PM2.5?</span></a>
+    <a href="#smoking"><span class="dots__label">თბილისი ეწევა</span></a>
+    <a href="#home"><span class="dots__label">სახლი არ არის თავშესაფარი</span></a>
+    <a href="#myths"><span class="dots__label">მითები და ფაქტები</span></a>
+    <a href="#cars"><span class="dots__label">ქალაქი მანქანებისთვის</span></a>
+    <a href="#health"><span class="dots__label">ჯანმრთელობა</span></a>
+    <a href="#method"><span class="dots__label">როგორ გაიზომა?</span></a>
+    <a href="#action"><span class="dots__label">რისი გაკეთება შეგვიძლია?</span></a>
+    <a href="#sources"><span class="dots__label">წყაროები</span></a>
+  </nav>
+
+
+  <!-- ═══════════════════════════════════════════
+       1) HERO
+       ═══════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero__photo" aria-hidden="true"></div>          <!-- images/hero.jpg (თუ არსებობს) -->
+    <canvas class="hero__canvas" id="particles" aria-hidden="true"></canvas>
+    <div class="hero__smog" id="smog" aria-hidden="true"></div> <!-- სმოგის ფენა -->
+
+    <div class="hero__content">
+      <h1 class="hero__title">რას ვსუნთქავთ?</h1>
+      <p class="hero__subtitle">ციფრული ამბავი თბილისის ჰაერზე, ქუჩაში და სახლში</p>
+
+      <!-- სლაიდერი სამი გაჩერებით -->
+      <div class="air">
+        <p class="air__hint">გადაწიე და ნახე, როგორ იცვლება ჰაერი</p>
+
+        <div class="air__readout" id="airReadout" aria-live="polite" data-level="good">
+          <span class="air__place" id="airPlace">WHO-ს ნორმა</span>
+          <span class="air__value"><b id="airValue">5</b> µg/m³</span>
+          <span class="air__cigs">≈ <b id="airCigs">0.2</b> სიგარეტი დღეში</span>
+        </div>
+
+        <!-- custom სლაიდერი: input + მონიშნული გაჩერებები (ticks) -->
+        <div class="air__track">
+          <input class="range range--air" type="range" id="airRange"
+                 min="0" max="2" step="1" value="0"
+                 aria-label="აირჩიე ადგილი: WHO-ს ნორმა, თბილისი ქუჩა, თბილისური სახლი"
+                 aria-valuetext="WHO-ს ნორმა: 5 µg/m³">
+          <span class="air__tick" style="--p: 0"   aria-hidden="true"></span>
+          <span class="air__tick" style="--p: 0.5" aria-hidden="true"></span>
+          <span class="air__tick" style="--p: 1"   aria-hidden="true"></span>
+        </div>
+
+        <div class="air__stops">
+          <button type="button" data-stop="0">WHO-ს ნორმა</button>
+          <button type="button" data-stop="1">თბილისი, ქუჩა</button>
+          <button type="button" data-stop="2">თბილისური სახლი</button>
+        </div>
+      </div>
+    </div>
+
+    <a class="scroll-cue" href="#intro">
+      <span>ჩამოსქროლე</span>
+      <svg class="icon scroll-cue__arrow" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+    </a>
+  </section>
+
+
+  <main>
+
+    <!-- ═══════════════════════════════════════════
+         2) შესავალი
+         ═══════════════════════════════════════════ -->
+    <section class="section" id="intro">
+      <div class="column reveal">
+        <p class="kicker">01 — შესავალი</p>
+        <p class="big-number"><span class="count" data-target="4">4</span>×</p>
+        <p class="lead">თბილისში PM2.5-ის საშუალო თვიური კონცენტრაცია 20 µg/m³-ია. ეს ჯანდაცვის მსოფლიო ორგანიზაციის (WHO) რეკომენდებულ წლიურ ზღვარზე (5 µg/m³) ოთხჯერ მეტია.</p>
+      </div>
+
+      <div class="column reveal spaced">
+        <p class="big-number big-number--medium">
+          <span class="count" data-target="56">56</span><span class="slash"> / </span><span class="count" data-target="143">143</span>
+        </p>
+        <p class="lead">2025 წელს საქართველო ჰაერის დაბინძურებით 143 ქვეყანას შორის 56-ე ადგილზე იყო, ქვეყნის საშუალო PM2.5 კი WHO-ს ნორმას 3.4-ჯერ აღემატებოდა (IQAir).</p>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         3) რა არის PM2.5?
+         ═══════════════════════════════════════════ -->
+    <section class="section" id="pm25">
+      <div class="column reveal">
+        <p class="kicker">02 — PM2.5</p>
+        <h2>რა არის PM2.5?</h2>
+        <p>PM2.5 არის ჰაერში მოფარფატე ნაწილაკები, რომელთა დიამეტრი 2.5 მიკრომეტრზე ნაკლებია, ანუ ადამიანის თმაზე დაახლოებით 30-ჯერ წვრილი. ისინი იმდენად პატარაა, რომ ფილტვებში ღრმად აღწევს.</p>
+      </div>
+
+      <!-- ზომის შედარება: წრეების დიამეტრი პროპორციულია (70 : 2.5) -->
+      <div class="scale" data-stagger>
+        <div class="scale__item reveal" tabindex="0">
+          <div class="scale__hair"></div>
+          <p class="scale__label">ადამიანის თმა (~70 მიკრომეტრი)</p>
+          <span class="tooltip">ადამიანის თმის დიამეტრი დაახლოებით 70 მიკრომეტრია.</span>
+        </div>
+        <div class="scale__item reveal" tabindex="0">
+          <div class="scale__pm"></div>
+          <p class="scale__label scale__label--smog">PM2.5 (≤2.5 მიკრომეტრი)</p>
+          <span class="tooltip">PM2.5 თმაზე დაახლოებით 30-ჯერ წვრილია და ფილტვებში ღრმად აღწევს.</span>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         4) თბილისი ეწევა
+         ═══════════════════════════════════════════ -->
+    <section class="section" id="smoking">
+      <!-- Sticky scrollytelling: დესკტოპზე ჩარტი ეკრანზე რჩება (position: sticky),
+           გვერდით კი სამი ნაბიჯი სქროლდება. ტელეფონზე ყველაფერი ერთმანეთის ქვეშაა. -->
+      <div class="scrolly">
+
+        <div class="scrolly__steps">
+          <div class="step is-active">
+            <p class="kicker">03 — სიგარეტი</p>
+            <h2>თბილისი ეწევა, თუნდაც შენ არ ეწეოდე</h2>
+          </div>
+          <div class="step">
+            <p>Berkeley Earth-ის მეცნიერებმა გამოთვალეს, რომ 22 µg/m³ PM2.5-ის სუნთქვა დაახლოებით ერთი სიგარეტის მოწევას უტოლდება დღეში.</p>
+          </div>
+          <div class="step">
+            <p>ეს მიახლოებითი შედარებაა, მაგრამ კარგად აჩვენებს, რას ნიშნავს ეს ციფრები ჩვენი ფილტვებისთვის.</p>
+          </div>
+        </div>
+
+        <div class="scrolly__graphic">
+      <figure class="card chart-card chart-card--sticky">
+        <!-- FLOURISH ჩარტი 1 (სიგარეტი): აქ ჩასვი Embed code -->
+        <div class="flourish-embed flourish-pictogram" data-src="visualisation/31214394"><script src="https://public.flourish.studio/resources/embed.js"></script><noscript><img src="https://public.flourish.studio/visualisation/31214394/thumbnail" width="100%" alt="pictogram visualization" /></noscript></div><div class="flourish-fallback" data-for="visualisation/31214394"><a href="https://public.flourish.studio/visualisation/31214394/visualisation.json?ref=embed-script">https://public.flourish.studio/visualisation/31214394/visualisation.json?ref=embed-script</a></div>
+      </figure>
+        </div>
+
+      </div>
+
+      <!-- სიგარეტის კალკულატორი -->
+      <div class="card calc reveal">
+        <label class="calc__question" for="yearsRange">რამდენი წელია, რაც თბილისში ცხოვრობ?</label>
+        <div class="calc__years">
+          <input class="range range--calc" type="range" id="yearsRange" min="1" max="40" step="1" value="20">
+          <output class="calc__years-out" id="yearsOut" for="yearsRange">20</output>
+        </div>
+
+        <div class="toggle" role="group" aria-label="სად?">
+          <button type="button" class="toggle__btn is-active" data-mode="street" aria-pressed="true">ქუჩაში</button>
+          <button type="button" class="toggle__btn" data-mode="home" aria-pressed="false">სახლში</button>
+        </div>
+
+        <p class="calc__result" aria-live="polite">
+          ≈ <strong id="cigsOut">6,640</strong> სიგარეტი, ანუ <strong id="packsOut">332</strong> კოლოფი
+        </p>
+
+        <p class="calc__scale" id="packScale">1 აიქონი = 10 კოლოფი</p>
+        <div class="packs" id="packIcons" aria-hidden="true"></div>
+
+        <p class="note">ეს მიახლოებითი, საილუსტრაციო გამოთვლაა.</p>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         5) სახლი არ არის თავშესაფარი
+         ═══════════════════════════════════════════ -->
+    <section class="section" id="home">
+      <div class="column reveal">
+        <p class="kicker">04 — სახლი</p>
+        <h2>სახლი არ არის თავშესაფარი</h2>
+      </div>
+
+      <figure class="photo reveal">
+        <div class="photo__frame"><img src="images/kitchen.jpg" alt="სამზარეულო" loading="lazy"></div>
+        <figcaption>სამზარეულო. ფოტო: [ავტორი / წყარო]</figcaption>
+      </figure>
+
+      <!-- ქვიზი -->
+      <div class="card quiz reveal" id="quiz">
+        <p class="quiz__question">როგორ ფიქრობ, სად არის ჰაერი უფრო ბინძური?</p>
+        <div class="quiz__options">
+          <button type="button" class="quiz__btn" data-answer="street">ქუჩაში</button>
+          <button type="button" class="quiz__btn" data-answer="home">სახლში</button>
+        </div>
+        <p class="quiz__feedback" id="quizFeedback" aria-live="polite"></p>
+
+        <!-- ანიმირებული ზოლი 0 → 58% (ჩნდება პასუხის შემდეგ) -->
+        <div class="quiz-bar" id="quizBar">
+          <div class="quiz-bar__head">
+            <span class="quiz-bar__num"><span id="quizBarNum">58</span>%</span>
+            <span class="quiz-bar__caption">გაზომვები, სადაც სახლში ჰაერი ქუჩაზე ბინძური იყო</span>
+          </div>
+          <div class="quiz-bar__track"><div class="quiz-bar__fill" style="--w: 58%"></div></div>
+        </div>
+      </div>
+
+      <!-- ეს ნაწილი ქვიზზე პასუხის შემდეგ იხსნება -->
+      <div class="quiz-reveal" id="quizReveal">
+        <div class="quiz-reveal__inner">
+          <div class="column">
+            <p>მსოფლიო ბანკის კვლევამ აჩვენა, რომ გაზომვების 58%-ში სახლში ჰაერი ქუჩაზე ბინძური იყო. სახლში PM2.5 საშუალოდ 33 µg/m³-ით მაღალი იყო, ვიდრე გარეთ. ძირითადი მიზეზებია საჭმლის მომზადება და მოწევა: თითოეული სახლში PM2.5-ს დაახლოებით 32 µg/m³-ით ზრდის.</p>
+          </div>
+
+          <figure class="card chart-card">
+            <!-- FLOURISH ჩარტი 2 (სახლი, donut): აქ ჩასვი Embed code -->
+            <div class="chart-placeholder">Flourish ჩარტი 2 (სახლი, donut)</div>
+          </figure>
+        </div>
+      </div>
+
+      <!-- ორი stat ბარათი -->
+      <div class="grid-2" data-stagger>
+        <div class="card stat-card reveal">
+          <p class="stat-card__number">
+            <span class="count text-smog" data-target="68">68</span>
+            <span class="vs">vs</span>
+            <span class="count text-neutral" data-target="60">60</span>
+            <span class="unit">µg/m³</span>
+          </p>
+          <p class="stat-card__label">სახლის ჰაერი ღარიბ ოჯახებში და შეძლებულ ოჯახებში</p>
+        </div>
+
+        <div class="card stat-card reveal">
+          <p class="stat-card__number"><span class="count text-smog" data-target="8.6" data-decimals="1">8.6</span><span class="text-smog">%</span></p>
+          <p class="stat-card__label">თბილისელ ოჯახებს აქვს ჰაერის გამწმენდი (აშშ-ში 25%)</p>
+
+          <!-- პროგრეს-ზოლები: სიგანე = პროცენტი -->
+          <div class="bars">
+            <div class="bar">
+              <span class="bar__name">თბილისი</span>
+              <div class="bar__track"><div class="bar__fill bar__fill--smog" style="--w: 8.6%"></div></div>
+              <span class="bar__value">8.6%</span>
+            </div>
+            <div class="bar">
+              <span class="bar__name">აშშ</span>
+              <div class="bar__track"><div class="bar__fill bar__fill--neutral" style="--w: 25%"></div></div>
+              <span class="bar__value">25%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         6) მითები და ფაქტები (flip cards)
+         ═══════════════════════════════════════════ -->
+    <section class="section" id="myths">
+      <div class="column reveal">
+        <p class="kicker">05 — მითები</p>
+        <h2>მითები და ფაქტები</h2>
+        <p class="hint"><svg class="icon" aria-hidden="true"><use href="#i-pointer"></use></svg>დააჭირე ბარათს</p>
+      </div>
+
+      <div class="flips" data-stagger>
+        <button type="button" class="flip reveal" aria-pressed="false">
+          <span class="flip__shadow" aria-hidden="true"></span>
+          <span class="flip__inner">
+            <span class="flip__face flip__front">
+              <span class="flip__icon" aria-hidden="true"><svg class="icon"><use href="#i-question"></use></svg></span>
+              <span class="flip__tag">მითი</span>
+              <span class="flip__text">„ჰაერი ყველაზე ბინძური ზამთარშია, გათბობის გამო.“</span>
+            </span>
+            <span class="flip__face flip__back">
+              <span class="flip__icon" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+              <span class="flip__tag">ფაქტი</span>
+              <span class="flip__text">თბილისში დაბინძურება ოდნავ მაღალია ზაფხულის ბოლოს და შემოდგომის დასაწყისში, როცა ქარი სუსტია. მსოფლიო ბანკის კვლევის მიხედვით, ზამთრის გათბობის როლი შედარებით მცირეა.</span>
+            </span>
+          </span>
+        </button>
+
+        <button type="button" class="flip reveal" aria-pressed="false">
+          <span class="flip__shadow" aria-hidden="true"></span>
+          <span class="flip__inner">
+            <span class="flip__face flip__front">
+              <span class="flip__icon" aria-hidden="true"><svg class="icon"><use href="#i-question"></use></svg></span>
+              <span class="flip__tag">მითი</span>
+              <span class="flip__text">„სახლში ქუჩის დაბინძურებისგან დაცული ვართ.“</span>
+            </span>
+            <span class="flip__face flip__back">
+              <span class="flip__icon" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+              <span class="flip__tag">ფაქტი</span>
+              <span class="flip__text">გაზომვების 58%-ში სახლში ჰაერი უფრო ბინძური იყო.</span>
+            </span>
+          </span>
+        </button>
+
+        <button type="button" class="flip reveal" aria-pressed="false">
+          <span class="flip__shadow" aria-hidden="true"></span>
+          <span class="flip__inner">
+            <span class="flip__face flip__front">
+              <span class="flip__icon" aria-hidden="true"><svg class="icon"><use href="#i-question"></use></svg></span>
+              <span class="flip__tag">მითი</span>
+              <span class="flip__text">„ცენტრში, სადაც შეძლებულები ცხოვრობენ, ჰაერი სუფთაა.“</span>
+            </span>
+            <span class="flip__face flip__back">
+              <span class="flip__icon" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+              <span class="flip__tag">ფაქტი</span>
+              <span class="flip__text">დაბინძურება ყველაზე მეტად ქალაქის ცენტრშია, რომელიც ყველაზე დაბლა მდებარეობს და სადაც ყველაზე შეძლებული მაცხოვრებლები ცხოვრობენ.</span>
+            </span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         7) ქალაქი მანქანებისთვის (მუქი სექცია)
+         ═══════════════════════════════════════════ -->
+    <section class="section section--dark" id="cars">
+      <div class="column reveal">
+        <p class="kicker">06 — ტრანსპორტი</p>
+        <h2>ქალაქი მანქანებისთვის, არა ხეებისთვის</h2>
+      </div>
+
+      <div class="stats" data-stagger>
+        <div class="stat reveal">
+          <p class="stat__number"><span class="count" data-target="855002" data-sep=",">855,002</span></p>
+          <p class="stat__label">თბილისში რეგისტრირებული ავტომობილი (2025)</p>
+        </div>
+        <div class="stat reveal">
+          <p class="stat__number"><span class="count" data-target="68">68</span>%</p>
+          <p class="stat__label">მათგან 10 წელზე ძველია</p>
+        </div>
+        <div class="stat reveal">
+          <p class="stat__number"><span class="count" data-target="90">90</span>%</p>
+          <p class="stat__label">ზოგ უბანში საცობი დღეების 90%-ში ფიქსირდება</p>
+        </div>
+      </div>
+
+      <div class="column reveal">
+        <p class="lead">მსოფლიო ბანკის მოდელის მიხედვით, დაბინძურების შემცირების 81–85% ტრანსპორტის ცვლილებაზე მოდის.</p>
+      </div>
+
+      <figure class="photo reveal">
+        <div class="photo__frame"><img src="images/street.jpg" alt="საცობი თბილისში" loading="lazy"></div>
+        <figcaption>საცობი თბილისში. ფოტო: [ავტორი / წყარო]</figcaption>
+      </figure>
+
+      <!-- მწვანე სივრცე: ფართობები პროპორციულია (√1.3 / √9 ≈ 0.38 → 76px და 200px) -->
+      <div class="squares reveal">
+        <div class="squares__item" tabindex="0">
+          <div class="square square--smog"></div>
+          <p class="squares__label text-smog">თბილისი: 1.3 მ² ერთ მოსახლეზე</p>
+          <span class="tooltip">თბილისში ერთ მოსახლეზე 1.3 მ² მწვანე სივრცე მოდის.</span>
+        </div>
+        <div class="squares__item" tabindex="0">
+          <div class="square square--clean"></div>
+          <p class="squares__label text-clean">რეკომენდებული მინიმუმი: 9 მ²</p>
+          <span class="tooltip">რეკომენდებული მინიმუმი ერთ მოსახლეზე 9 მ²-ია.</span>
+        </div>
+      </div>
+
+      <div class="column reveal">
+        <p>ერთ თბილისელზე მწვანე სივრცის მხოლოდ 1.3 მ² მოდის, რეკომენდებული მინიმუმი კი 9 მ²-ია.</p>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         8) ჯანმრთელობა
+         ═══════════════════════════════════════════ -->
+    <section class="section" id="health">
+      <div class="column reveal">
+        <p class="kicker">07 — ჯანმრთელობა</p>
+        <h2>რას გვიშვება ეს ჰაერი?</h2>
+      </div>
+
+      <div class="grid-2" data-stagger>
+        <div class="card stat-card reveal">
+          <p class="stat-card__number text-smog"><span class="count" data-target="4.4" data-decimals="1">4.4</span>%</p>
+          <p class="stat-card__label">PM2.5-ის ყოველი +1 µg/m³ თბილისში ფსიქიკური ჯანმრთელობის გამო ჰოსპიტალიზაციას 4.4%-მდე ზრდის.</p>
+        </div>
+        <div class="card stat-card reveal">
+          <p class="stat-card__number text-smog"><span class="count" data-target="8.8" data-decimals="1">8.8</span>%</p>
+          <p class="stat-card__label">PM2.5-ის 1%-ით ზრდა სამსახურის გაცდენილ დღეებს 8.8%-ით ზრდის.</p>
+        </div>
+      </div>
+
+      <p class="source-line reveal">წყარო: მსოფლიო ბანკი (2024).</p>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         9) როგორ გაიზომა?
+         ═══════════════════════════════════════════ -->
+    <section class="section section--compact" id="method">
+      <div class="column reveal">
+        <p class="kicker">08 — მეთოდოლოგია</p>
+        <h2>როგორ გაიზომა?</h2>
+      </div>
+
+      <div class="mini-stats" data-stagger>
+        <div class="mini-stat reveal">
+          <p class="mini-stat__number"><span class="count" data-target="41">41</span></p>
+          <p class="mini-stat__label">გარე სენსორი ქალაქის მასშტაბით</p>
+        </div>
+        <div class="mini-stat reveal">
+          <p class="mini-stat__number"><span class="count" data-target="145">145</span></p>
+          <p class="mini-stat__label">სახლის სენსორი შემთხვევით შერჩეულ ოჯახებში</p>
+        </div>
+        <div class="mini-stat reveal">
+          <p class="mini-stat__number"><span class="count" data-target="4">4</span></p>
+          <p class="mini-stat__label">მაღალი ხარისხის სადგური, რომელიც 2016 წლის აგვისტოდან ზომავს PM2.5-ს</p>
+        </div>
+      </div>
+
+      <div class="column reveal">
+        <p>კვლევა მსოფლიო ბანკმა ჩაატარა. მონაცემები 2024 წელს გამოქვეყნდა.</p>
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         10) რისი გაკეთება შეგვიძლია? (ჩეკლისტი)
+         ═══════════════════════════════════════════ -->
+    <section class="section section--green" id="action">
+      <div class="column reveal">
+        <p class="kicker">09 — გამოსავალი</p>
+        <h2>რისი გაკეთება შეგვიძლია?</h2>
+        <p class="pledge-title">ჩემი პირობა</p>
+
+        <div class="pledge-progress">
+          <div class="pledge-progress__track"><div class="pledge-progress__fill" id="pledgeFill"></div></div>
+          <span class="pledge-progress__count" id="pledgeCount">0/4</span>
+        </div>
+      </div>
+
+      <div class="pledges" data-stagger>
+        <label class="pledge reveal">
+          <input type="checkbox" class="pledge__input">
+          <span class="pledge__box" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+          <span class="pledge__icon" aria-hidden="true"><svg class="icon"><use href="#i-pan"></use></svg></span>
+          <span class="pledge__text">საჭმლის მომზადებისას ფანჯარას გავაღებ ან გამწოვს ჩავრთავ</span>
+        </label>
+        <label class="pledge reveal">
+          <input type="checkbox" class="pledge__input">
+          <span class="pledge__box" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+          <span class="pledge__icon" aria-hidden="true"><svg class="icon"><use href="#i-nosmoke"></use></svg></span>
+          <span class="pledge__text">სახლში არ მოვწევ</span>
+        </label>
+        <label class="pledge reveal">
+          <input type="checkbox" class="pledge__input">
+          <span class="pledge__box" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+          <span class="pledge__icon" aria-hidden="true"><svg class="icon"><use href="#i-wind"></use></svg></span>
+          <span class="pledge__text">შესაძლებლობის შემთხვევაში ჰაერის გამწმენდს გამოვიყენებ</span>
+        </label>
+        <label class="pledge reveal">
+          <input type="checkbox" class="pledge__input">
+          <span class="pledge__box" aria-hidden="true"><svg class="icon"><use href="#i-check"></use></svg></span>
+          <span class="pledge__icon" aria-hidden="true"><svg class="icon"><use href="#i-bus"></use></svg></span>
+          <span class="pledge__text">მანქანის ნაცვლად საზოგადოებრივ ტრანსპორტს, ველოსიპედს ან ფეხით სიარულს ავირჩევ</span>
+        </label>
+      </div>
+
+      <p class="pledge-done" id="pledgeDone" aria-live="polite">მადლობა! სუფთა ჰაერი შენგანაც იწყება <svg class="icon" aria-hidden="true"><use href="#i-sprout"></use></svg></p>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════════
+         11) წყაროები
+         ═══════════════════════════════════════════ -->
+    <section class="section section--compact sources" id="sources">
+      <div class="column">
+        <p class="kicker">10 — წყაროები</p>
+        <h2 class="sources__title">წყაროები</h2>
+        <ul class="sources__list">
+          <li>მსოფლიო ბანკი (2024), <a href="https://documents1.worldbank.org/curated/en/099032624150522292/pdf/P1786931ff62000c71b32e1353319683c42.pdf" target="_blank" rel="noopener">Air Pollution in Tbilisi</a></li>
+          <li>Berkeley Earth (2015), <a href="https://berkeleyearth.org/air-pollution-and-cigarette-equivalence/" target="_blank" rel="noopener">Air Pollution and Cigarette Equivalence</a></li>
+          <li>IQAir (2025), <a href="https://www.iqair.com/georgia" target="_blank" rel="noopener">Air quality in Georgia</a></li>
+          <li>Heinrich Böll Stiftung (2025), <a href="https://ge.boell.org/en/2025/10/28/politics-green-space-critical-analysis-urban-development-and-sustainability-tbilisi" target="_blank" rel="noopener">The Politics of Green Space</a></li>
+          <li>საქართველოს სტატისტიკის ეროვნული სამსახური (საქსტატი), რეგისტრირებული ავტომობილები, 2025</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ═══════════════════════════════════════════
+       12) FOOTER
+       ═══════════════════════════════════════════ -->
+  <footer class="footer">
+    <p class="footer__authors">ავტორები: [სახელი გვარი] და [სახელი გვარი]</p>
+    <p class="footer__course">ციფრული თხრობა და მულტიმედია, 2026</p>
+  </footer>
+
+</body>
+</html>
